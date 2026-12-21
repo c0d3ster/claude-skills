@@ -27,13 +27,16 @@ Creates a pull request, automatically chaining `/branch` and `/commit` as needed
 3. Pushes the branch and opens a PR against the default branch via the REST API (`gh api`)
 
 ### `/merge`
-Rebase-merges the current branch's PR, retargets any PRs stacked on it, then cleans up.
+Merges the current branch's PR, then restacks any PRs stacked on it and cleans up. Rebase-merges by default, which keeps every commit. Pass `squash` to squash instead.
 
-1. Stops if on `main`/`master` or if there are uncommitted changes
-2. Lists open PRs stacked on this branch (their base is this branch)
-3. Rebase merges the PR through the REST API
-4. Retargets each stacked PR to this PR's base
-5. Deletes the remote branch (best-effort: a refused delete warns and carries on), then switches to the base branch and pulls
+1. Stops if on `main`/`master`, if there are uncommitted changes, or if the branch differs from its remote
+2. Records the whole stack of PRs on this branch, and each branch's tip, before merging
+3. Merges the PR through the REST API
+4. Retargets each direct child PR to this PR's base
+5. Deletes the remote branch (best-effort: a refused delete warns and carries on)
+6. Rebases each stacked branch onto its new parent and pushes it with `--force-with-lease`
+7. Switches to the base branch (or asks which child to check out) and pulls
+8. Deletes local branches whose remote is gone and whose commits are all merged
 
 Retargeting happens before the branch is deleted because deleting it first closes stacked PRs instead of retargeting them.
 
