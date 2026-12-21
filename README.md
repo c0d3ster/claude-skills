@@ -37,13 +37,25 @@ Rebase-merges the current branch's PR, retargets any PRs stacked on it, then cle
 
 Retargeting happens before the branch is deleted because deleting it first closes stacked PRs instead of retargeting them.
 
+### `/contribute`
+Prepares and opens a pull request to an open source repo you don't own, so the maintainer can merge it without fixing it first.
+
+1. Reads the project's CONTRIBUTING.md, PR template and agent instructions, and checks for a CLA
+2. Agrees the approach on the issue before writing code
+3. Checks every caller of what changes, with extra care on security paths
+4. Runs the project's own hooks, type checks and tests, and stops for you to run anything that needs hardware the session lacks
+5. Reviews the change on your fork before opening the upstream PR
+6. Shows you the PR before opening it, then follows up on bot reviews and CLA checks
+
+Use it for upstream contributions. Reviewing and merging your own repos' PRs is a different job.
+
 ### `/complete`
 Closes out the current session. Makes no further edits or tool calls, and replies with a single `result:` line, which is what marks a background session as completed on the agent dashboard.
 
 ## Prerequisites
 
 - [Claude Code](https://docs.anthropic.com/en/docs/claude-code) installed and running
-- [GitHub CLI (`gh`)](https://cli.github.com/) installed and authenticated (`gh auth login`), required by `/pr` and `/merge`. They call only `gh api` REST, never `gh pr`, so they also work in Claude Code cloud sessions, which block GitHub GraphQL.
+- [GitHub CLI (`gh`)](https://cli.github.com/) installed and authenticated (`gh auth login`), required by `/pr`, `/merge` and `/contribute`. They call only `gh api` REST, never `gh pr`, so they also work in Claude Code cloud sessions, which block GitHub GraphQL.
 - Git configured with a remote
 
 ## Installation
@@ -56,7 +68,7 @@ bash install.sh
 
 This symlinks each skill directory into `~/.claude/skills/` so Claude Code can discover and invoke them.
 
-> **Git Bash on Windows:** Enable Developer Mode (Settings > System > For developers > Developer Mode). Git Bash also needs `MSYS=winsymlinks:nativestrict` for `ln -s` to create real symlinks instead of copying directories — `install.sh` sets this automatically. If you previously ran install and got copies, remove them first: `rm -rf ~/.claude/skills/{branch,commit,merge,pr}` then re-run `bash install.sh`.
+> **Git Bash on Windows:** Enable Developer Mode (Settings > System > For developers > Developer Mode). Git Bash also needs `MSYS=winsymlinks:nativestrict` for `ln -s` to create real symlinks instead of copying directories — `install.sh` sets this automatically. If you previously ran install and got copies, remove them first: `rm -rf ~/.claude/skills/{branch,commit,complete,contribute,merge,pr}` then re-run `bash install.sh`.
 
 ## Usage
 
@@ -67,4 +79,5 @@ Open Claude Code inside any git repo and invoke a skill by name:
 /commit
 /pr
 /merge
+/contribute
 ```
