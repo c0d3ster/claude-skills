@@ -41,7 +41,7 @@ Retargeting happens before the branch is deleted because deleting it first close
 Prepares and opens a pull request to an open source repo you don't own, so the maintainer can merge it without fixing it first.
 
 1. Reads the project's CONTRIBUTING.md, PR template and agent instructions, and checks for a CLA
-2. Agrees the approach on the issue before writing code
+2. Picks how to offer more than one fix: one PR, options on the issue, or two linked PRs for a policy choice
 3. Checks every caller of what changes, with extra care on security paths
 4. Runs the project's own hooks, type checks and tests, and stops for you to run anything that needs hardware the session lacks
 5. Reviews the change on your fork before opening the upstream PR

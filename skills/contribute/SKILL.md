@@ -17,8 +17,11 @@ Stop and ask me before anything that reaches the upstream repo: opening the PR, 
 
 ## 2. Agree the approach
 
-- If there's an issue, read it and every comment on it. When more than one fix is possible, post the options on the issue and wait for a maintainer to pick one. Never open alternative PRs for them to choose between.
-- If there's no issue and the change is more than a small fix, suggest opening one first.
+- If there's an issue, read it and every comment on it. If there's no issue and the change is more than a small fix, suggest opening one first.
+- When more than one fix is possible, pick the route:
+  - **One option is clearly right:** one PR, with the alternative and why it lost in the description.
+  - **Either option is large or slow to throw away:** post the options on the issue and wait for a maintainer to pick.
+  - **Both are small and the choice is the project's policy** (for example, keep supporting an old version or raise the minimum): two PRs are fine. Each description links the other and says to merge one, and the second stays a draft. Update both once a maintainer decides.
 
 ## 3. Size the change
 
