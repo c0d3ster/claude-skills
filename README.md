@@ -35,7 +35,7 @@ Merges the current branch's PR, then restacks any PRs stacked on it and cleans u
 4. Retargets each direct child PR to this PR's base
 5. Deletes the remote branch (best-effort: a refused delete warns and carries on)
 6. Rebases each stacked branch onto its new parent and pushes it with `--force-with-lease`
-7. Switches to the base branch (or asks which child to check out) and pulls
+7. Switches to the base branch and pulls, and lists the restacked branches
 8. Deletes local branches whose remote is gone and whose commits are all merged
 
 Retargeting happens before the branch is deleted because deleting it first closes stacked PRs instead of retargeting them.
